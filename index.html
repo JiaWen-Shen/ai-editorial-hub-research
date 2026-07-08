@@ -118,11 +118,25 @@
   }
   nav.rail ol {
     list-style: none;
-    margin: 0 0 2rem;
+    margin: 0 0 1.1rem;
     padding: 0;
     display: flex;
     flex-direction: column;
     gap: 0.15rem;
+  }
+  .rail-group {
+    font-family: ui-monospace, monospace;
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin: 0 0 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--rule);
+  }
+  .rail-group:first-of-type {
+    padding-top: 0;
+    border-top: none;
   }
   nav.rail a {
     display: flex;
@@ -574,12 +588,18 @@
   <nav class="rail">
     <p class="rail-title">Copy Desk</p>
     <p class="rail-sub">AI Editorial Hub 研究</p>
+
+    <p class="rail-group">案例與框架</p>
     <ol>
       <li><a href="#hub"><span class="n mono">00</span> 案例：天下 AI Hub</a></li>
       <li><a href="#global"><span class="n mono">·</span> 國際媒體對照</a></li>
       <li><a href="#framework"><span class="n mono">·</span> 核心框架</a></li>
       <li><a href="#value"><span class="n mono">·</span> 可驗證 ≠ 有價值</a></li>
       <li><a href="#journey"><span class="n mono">·</span> User Journey</a></li>
+    </ol>
+
+    <p class="rail-group">具體做法：8 階段拆解</p>
+    <ol>
       <li><a href="#p1"><span class="n mono">01</span><span class="dot" style="background:var(--accent-open)"></span>選題發想</a></li>
       <li><a href="#p2"><span class="n mono">02</span><span class="dot" style="background:var(--accent-semi)"></span>研究採訪</a></li>
       <li><a href="#p3"><span class="n mono">03</span><span class="dot" style="background:var(--accent-open)"></span>角度／結構</a></li>
@@ -588,6 +608,15 @@
       <li><a href="#p6"><span class="n mono">06</span><span class="dot" style="background:var(--accent-closed)"></span>事實查核</a></li>
       <li><a href="#p7"><span class="n mono">07</span><span class="dot" style="background:var(--accent-semi)"></span>標題／包裝</a></li>
       <li><a href="#p8"><span class="n mono">08</span><span class="dot" style="background:var(--accent-lag)"></span>發布／迴響</a></li>
+    </ol>
+
+    <p class="rail-group">應用延伸</p>
+    <ol>
+      <li><a href="#edge"><span class="n mono">·</span> Edge 內容生產</a></li>
+    </ol>
+
+    <p class="rail-group">收尾</p>
+    <ol>
       <li><a href="#insight"><span class="n mono">·</span> 結論</a></li>
       <li><a href="#sources"><span class="n mono">·</span> 來源</a></li>
     </ol>
@@ -605,7 +634,7 @@
     <header class="masthead">
       <p class="kicker">Qoome · AI Editor's Hub Design</p>
       <h1 class="title">AI 能接管編輯部的哪一段？</h1>
-      <p class="dek">從天下雜誌 AI Hub 案例出發，逐一拆解傳統編輯工作流 8 個階段——AI 介入深度看的是可不可以被驗證，不是價值高低。最不可驗證的地方，往往正是專業判斷跟觀點的價值所在。</p>
+      <p class="dek">從天下雜誌 AI Hub 案例出發，逐一拆解傳統編輯工作流 8 個階段——AI 介入深度看的是可不可以被驗證，不是價值高低。最不可驗證的地方，往往正是專業判斷跟觀點的價值所在。延伸應用把這套判準接到 Qoome Edge：不同產能的執業者，該用不同刻度的 AI 介入。</p>
       <div class="meta">
         <span>2026-07-08</span>
         <span>來源 14 筆（1 落地案例 + 4 學術論文 + 3 國際媒體實務 + 2 業界盤點 + 3 工具/方法 + 1 新聞理論/醫療共識）</span>
@@ -686,7 +715,7 @@
         <p><a href="#src14" style="color:inherit">Jay Rosen 的「view from nowhere」批判</a><span class="cite"><a href="#src14">14</a></span> 指出：新聞界長期把「看起來沒立場」包裝成客觀去換取權威，其實是取巧，不是美德。真正站得住腳的是「view from somewhere」——扎實查證後產生的觀點，講出來<strong>不會削弱權威，反而增加</strong>。觀點/角度本身就是報導的價值所在，查核只是讓那個觀點站得住腳的地基，不是報導本身。</p>
       </div>
       <p style="margin-top:1.1rem;">翻回這篇的語言：Phase 1（選題）、Phase 3（角度/框架）不可驗證，<strong>不是因為不重要，正是因為那裡裝的是專業判斷本身</strong>——沒有客觀標準能外包判斷，才叫專業。可驗證性決定 AI 能自主到哪，跟這件事值不值得做是兩條互相獨立的軸線。</p>
-      <p>Qoome 情境下更銳利：美國醫學會（AMA）跟美國內科醫學會（ACP）的共識是「AI 應該支援、不該取代醫師判斷」<span class="cite"><a href="#src14">14</a></span>——clinical judgment 涉及整合脈絡、不確定性、病人偏好，這種整合正是醫師專業的核心價值。跟大眾媒體的差異：新聞業的「角度」常是敘事/情緒選擇，Qoome 寫手是醫生，讀者預期看到的是「這個醫生怎麼解讀這個案例」——比新聞業角度更接近臨床決策，判斷錯了有實際後果。AI 更不該碰決策本身，但可以把候選假說攤開、佐證資料鋪好，決策權留給專業者——這才是「AI scaling human」，不是「AI replace human」。</p>
+      <p>Qoome 情境下更銳利：美國醫學會（AMA）跟美國內科醫學會（ACP）的共識是「AI 應該支援、不該取代醫師判斷」<span class="cite"><a href="#src14">14</a></span>——clinical judgment 涉及整合脈絡、不確定性、病人偏好，這種整合正是醫師專業的核心價值。跟大眾媒體的差異：新聞業的「角度」常是敘事/情緒選擇，Qoome 寫手是醫生，讀者預期看到的是「這個醫生怎麼解讀這個案例」——比新聞業角度更接近臨床決策，判斷錯了有實際後果。AI 更不該碰決策本身，但可以把候選假說攤開、佐證資料鋪好，決策權留給專業者——這才是「AI scaling human」，不是「AI replace human」。這條原則也決定了 Edge 該給每位執業者多深的 AI 介入，見<a href="#edge">「從編輯方法論到 Edge 內容生產」</a>。</p>
     </section>
 
     <section id="journey">
@@ -790,7 +819,7 @@
         <dl class="facets">
           <dt>傳統做法</dt><dd>編輯會議上憑新聞判斷決定值得追的議題，靠長期累積的品味跟受眾直覺。</dd>
           <dt>AI 可介入</dt><dd>從新聞稿／資料堆找爭議點、負面假設，當發散引擎丟候選清單。12 位記者實測比前代工具更有幫助<span class="cite"><a href="#src3">3</a></span>。</dd>
-          <dt>邊界</dt><dd class="boundary">AI 只能找角度候選，決定哪個值得追沒有客觀答案——不是不重要，正是編輯判斷力的價值所在<span class="cite"><a href="#src1">1</a><a href="#src3">3</a><a href="#src7">7</a><a href="#src14">14</a></span>，目前全產業／學界的空白。</dd>
+          <dt>邊界</dt><dd class="boundary">AI 只能找角度候選，決定哪個值得追沒有客觀答案——不是不重要，正是編輯判斷力的價值所在<span class="cite"><a href="#src1">1</a><a href="#src3">3</a><a href="#src7">7</a><a href="#src14">14</a></span>，目前全產業／學界的空白。Qoome Edge 對不會寫的執業者要補的正是這塊選題入口，見<a href="#edge-supply">「議題從哪來」</a>。</dd>
           <dt>驗證</dt><dd>人類 pairwise 比較候選（這個 vs 那個哪個更值得追），不要指望寫出「好選題」rubric。</dd>
         </dl>
       </div>
@@ -820,7 +849,7 @@
         <dl class="facets">
           <dt>傳統做法</dt><dd>記者／寫手根據角度跟資料寫出第一版。</dd>
           <dt>AI 可介入</dt><dd>14 週學生新聞室案例：20/26 用 AI 生成草稿再改，能有效當「創意跳板」<span class="cite"><a href="#src6">6</a></span>。</dd>
-          <dt>邊界</dt><dd class="boundary">73%／79% 的重大／輕微錯誤是 AI 引入、人類當下沒發現<span class="cite"><a href="#src6">6</a></span>。NYT 直接畫死界線：明文禁止 AI 寫稿或大幅改寫<span class="cite"><a href="#src11">11</a></span>；WaPo Ember 是唯一例外，但那是幫非專業讀者跨過投稿門檻，不是放大專業記者判斷<span class="cite"><a href="#src12">12</a></span>。</dd>
+          <dt>邊界</dt><dd class="boundary">73%／79% 的重大／輕微錯誤是 AI 引入、人類當下沒發現<span class="cite"><a href="#src6">6</a></span>。NYT 直接畫死界線：明文禁止 AI 寫稿或大幅改寫<span class="cite"><a href="#src11">11</a></span>；WaPo Ember 是唯一例外，但那是幫非專業讀者跨過投稿門檻，不是放大專業記者判斷<span class="cite"><a href="#src12">12</a></span>。把 Ember 這類例外一般化成一條可調光譜，見<a href="#edge-spectrum">「介入光譜」</a>。</dd>
           <dt>驗證</dt><dd>寫 voice rubric（具體特徵非抽象描述）+ pairwise 比較改寫前後，用 frown→codify 循環把隱性判斷變規則。</dd>
         </dl>
       </div>
@@ -865,6 +894,60 @@
         </dl>
       </div>
 
+    </section>
+
+    <section id="edge">
+      <h2>從編輯方法論到 Edge 內容生產</h2>
+      <p>上面 8 個階段回答的是「AI 能不能介入」；放進 Qoome 的 Sovereign Edge 模型——每位執業者擁有自己的 AI 分身，方法論由中央（Supplier）統一沉澱——還有第二個問題要回答：<strong>介入到什麼程度，取決於這位執業者本身有沒有能力產出內容</strong>。這一節把前面的 workflow 判準，接到「誰在用」跟「怎麼用」上。</p>
+
+      <h3 id="edge-audience">誰是對象</h3>
+      <p>已經能自建工具鏈的知識工作者（自己會用 ChatGPT／Claude，甚至自架 Obsidian 個人知識庫）不是這裡要服務的對象——他們自己就能做到。真正的目標對象，是想要成果、但不會或不願意自己搭這套工具鏈的中間層：多數執業者會唸書、會臨床判斷，不代表會寫。</p>
+      <p>這群人再依兩個軸拆分：<strong>議題主權</strong>（題目由中央方法論決定，還是執業者自己選）與<strong>內容產能</strong>（能自己動筆的「輔助生產型」，或不太能寫的「消費型」）。兩軸交叉，其中一格 Qoome 已經有解法，另一格還是空的：</p>
+
+      <div class="scan-wrap">
+        <table class="scan">
+          <thead><tr><th></th><th>輔助生產型（會寫，缺工具）</th><th>消費型（不會寫）</th></tr></thead>
+          <tbody>
+            <tr><td>中央議題</td><td>中央題目當素材，自己動筆走「介入光譜」；personal-wiki 語料權重高（見下）</td><td><strong>已有解法</strong>：中央方法論 sync down，Edge 用 persona 自動重寫</td></tr>
+            <tr><td>個人議題</td><td>完全自主：自選題、自寫，AI 輔助查證，決策閘保留在自己手上</td><td><strong>缺口</strong>：有想法卻不會寫——靠反向議題觸發（見下）+ 一鍵生圖文補上</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="edge-spectrum">介入光譜——不是二選一，是一根滑桿</h3>
+      <p>Washington Post 的 Ember<span class="cite"><a href="#src12">12</a></span>「幫非專業讀者跨過投稿門檻」其實是這根滑桿上的一個特定刻度，不是唯一解——把它一般化，AI 在寫作上的介入深度可以拆成六級：</p>
+
+      <div class="scan-wrap">
+        <table class="scan">
+          <thead><tr><th>級別</th><th>誰主導</th><th>AI 做什麼</th><th>voice 保真</th></tr></thead>
+          <tbody>
+            <tr><td>L0 純工具</td><td>人</td><td>查證、撈資料、拉 context，不碰內容本身</td><td><span class="chip closed"><span class="d"></span>最高</span></td></tr>
+            <tr><td>L1 潤飾</td><td>人</td><td>修辭、結構、SEO，人給草稿</td><td><span class="chip closed"><span class="d"></span>高</span></td></tr>
+            <tr><td>L2 共筆擴寫</td><td>人＋AI</td><td>依大綱／口述擴寫成稿，人再改</td><td><span class="chip semi"><span class="d"></span>中</span></td></tr>
+            <tr><td>L3 素材轉稿</td><td>AI＋人</td><td>讀既有素材（舊文、案例、紀錄）自動生稿，人 review</td><td><span class="chip semi"><span class="d"></span>中低</span></td></tr>
+            <tr><td>L4 議題觸發＋代筆</td><td>AI</td><td>給熱門議題→人選→AI 撈料代筆→人 approve</td><td><span class="chip open"><span class="d"></span>低</span></td></tr>
+            <tr><td>L5 全自動重寫</td><td>AI</td><td>中央議題 sync down，Edge 用 persona 自動重寫，人只發布</td><td><span class="chip open"><span class="d"></span>最低</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>三個要記住的地方。第一，<strong>滑桿是掛在任務上、不是掛在人身上</strong>——同一位執業者寫自己熟的題可能停在 L1，蹭一個不熟的熱門話題可能滑到 L4，落點同時跟能力與這篇是「立專業」還是「蹭流量」有關。第二，voice 保真度隨介入度遞減，這跟前面 04 寫作初稿的 voice rubric 是同一件事，只是換了刻度來看。第三，人類決策閘要隨介入度前移、變粗——參照 01 選題的決策閘邏輯，級別越高，閘越該收斂到「選題觸發」跟「發布前 approve」這兩個點，中間全交給 AI。</p>
+
+      <h3 id="edge-supply">議題從哪來：正向與反向</h3>
+      <div class="modes">
+        <div class="mode-card">
+          <span class="tag">正向：專家主動</span>
+          <p>執業者自己有想談的題，AI 撈知識庫與文獻找佐證資料，經他 review／修改，最後出稿——查證方法論同 06 事實查核。</p>
+        </div>
+        <div class="mode-card">
+          <span class="tag">反向：AI 觸發</span>
+          <p>AI 定期掃熱門文獻／議題摘要給執業者看，他從中挑一個想談的，反向決定議題——正好補上「個人議題×消費型」原本沒有選題來源的缺口。</p>
+        </div>
+      </div>
+      <p>反向路徑的成本不低——真正有價值的佐證常常在付費期刊資料庫裡，量體一大，跟天下案例走地端部署、聯邦學習<span class="cite"><a href="#src1">1</a></span>是同一個現實：介面越輕巧，底層的資料授權跟算力反而越貴。</p>
+
+      <h3 id="edge-corpus">語料強弱：不是所有輸入都一樣值錢</h3>
+      <p>回到「可驗證≠有價值」——這裡有一個對稱的推論：語料本身的訊號強弱，是可以拆解的，不是模糊的「資深／資淺」直覺。真正動筆寫過的內容，是內化過的語料；只是按讚、轉貼、或核准 AI 產出的內容，訊號薄得多——消費行為本身不代表專業涵養。voice rubric 要持續校準，這裡也一樣：<strong>輔助生產型的自寫語料該加權，消費型的核准語料該降權</strong>，不然堆出來的 Edge 分身只是一個空洞的殼，撐不住它假裝擁有的判斷力。</p>
     </section>
 
     <section id="insight">
