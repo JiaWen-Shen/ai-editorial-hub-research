@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Editorial Hub — 研究筆記</title>
+<style>
+  @font-face {
+    font-family: "sys-serif";
+    src: local("Iowan Old Style"), local("Palatino Linotype"), local("Palatino");
+  }
+
+  :root {
+    --ink: #201d18;
+    --paper: #eae6dc;
+    --paper-raised: #f6f3eb;
+    --rule: #c9c2b2;
+    --muted: #6e6658;
+    --accent-open: #a6321f;
+    --accent-closed: #1f6b5c;
+    --accent-semi: #b3791f;
+    --accent-lag: #4a5568;
+    --accent-hub: #2b4b6f;
+    --shadow: rgba(32, 29, 24, 0.08);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #ede7d9;
+      --paper: #17181a;
+      --paper-raised: #1f2124;
+      --rule: #35373a;
+      --muted: #9b9488;
+      --accent-open: #e2694f;
+      --accent-closed: #4fb89e;
+      --accent-semi: #d9a441;
+      --accent-lag: #8b98ab;
+      --accent-hub: #6c93c7;
+      --shadow: rgba(0, 0, 0, 0.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ink: #ede7d9;
+    --paper: #17181a;
+    --paper-raised: #1f2124;
+    --rule: #35373a;
+    --muted: #9b9488;
+    --accent-open: #e2694f;
+    --accent-closed: #4fb89e;
+    --accent-semi: #d9a441;
+    --accent-lag: #8b98ab;
+    --accent-hub: #6c93c7;
+    --shadow: rgba(0, 0, 0, 0.35);
+  }
+  :root[data-theme="light"] {
+    --ink: #201d18;
+    --paper: #eae6dc;
+    --paper-raised: #f6f3eb;
+    --rule: #c9c2b2;
+    --muted: #6e6658;
+    --accent-open: #a6321f;
+    --accent-closed: #1f6b5c;
+    --accent-semi: #b3791f;
+    --accent-lag: #4a5568;
+    --accent-hub: #2b4b6f;
+    --shadow: rgba(32, 29, 24, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--accent-hub); color: var(--paper); }
+
+  .mono {
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .page {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 0;
+    max-width: 1220px;
+    margin: 0 auto;
+  }
+
+  /* ---- Left rail ---- */
+  nav.rail {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 2.5rem 1.25rem 2rem 0;
+    border-right: 1px solid var(--rule);
+  }
+  nav.rail .rail-title {
+    font-family: "sys-serif", Palatino, "Palatino Linotype", Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.25rem;
+  }
+  nav.rail .rail-sub {
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 1.75rem;
+  }
+  nav.rail ol {
+    list-style: none;
+    margin: 0 0 2rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  nav.rail a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    padding: 0.42rem 0.4rem;
+    border-radius: 3px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.83rem;
+    line-height: 1.3;
+  }
+  nav.rail a:hover { background: var(--paper-raised); }
+  nav.rail a .n {
+    font-size: 0.68rem;
+    color: var(--muted);
+    min-width: 1.1rem;
+  }
+  nav.rail .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex: none;
+    margin-top: 0.35em;
+  }
+  .legend {
+    font-size: 0.68rem;
+    color: var(--muted);
+    border-top: 1px solid var(--rule);
+    padding-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .legend .row { display: flex; align-items: center; gap: 0.5rem; }
+  .legend .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+
+  /* ---- Main column ---- */
+  main {
+    padding: 2.5rem 3rem 6rem 2.75rem;
+    max-width: 820px;
+  }
+
+  header.masthead {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2.25rem;
+  }
+  .kicker {
+    font-family: ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-hub);
+    margin: 0 0 0.6rem;
+  }
+  h1.title {
+    font-family: "sys-serif", Palatino, "Palatino Linotype", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 4.2vw, 2.7rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    margin: 0 0 0.75rem;
+    text-wrap: balance;
+  }
+  .dek {
+    font-size: 1.05rem;
+    color: var(--muted);
+    line-height: 1.55;
+    margin: 0 0 0.9rem;
+    max-width: 60ch;
+  }
+  .meta {
+    display: flex;
+    gap: 1.25rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-family: ui-monospace, monospace;
+  }
+
+  h2 {
+    font-family: "sys-serif", Palatino, "Palatino Linotype", Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.9rem;
+    text-wrap: balance;
+  }
+  h3 {
+    font-size: 1.02rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem;
+  }
+  p { line-height: 1.7; margin: 0 0 1rem; max-width: 66ch; }
+  section { margin-bottom: 3.25rem; }
+
+  /* citation marks */
+  .cite { font-size: 0.68em; line-height: 0; }
+  .cite a {
+    color: var(--accent-hub);
+    text-decoration: none;
+    padding: 0 0.05em;
+    border-bottom: 1px dotted var(--accent-hub);
+  }
+  .cite a:hover { border-bottom-style: solid; }
+
+  /* thesis callout */
+  .thesis {
+    background: var(--paper-raised);
+    border-left: 3px solid var(--accent-hub);
+    padding: 1.4rem 1.6rem;
+    border-radius: 2px;
+    margin: 1.5rem 0 0;
+  }
+  .thesis p {
+    font-size: 1.08rem;
+    line-height: 1.65;
+    margin: 0;
+    max-width: none;
+  }
+  .thesis strong { color: var(--accent-hub); }
+
+  /* architecture snapshot */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin: 1.25rem 0 1.5rem;
+  }
+  .stat {
+    background: var(--paper);
+    padding: 1rem 1.1rem;
+  }
+  .stat .v {
+    font-family: ui-monospace, monospace;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--accent-hub);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat .l {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+
+  .modes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1.25rem 0;
+  }
+  .mode-card {
+    border: 1px solid var(--rule);
+    padding: 1rem 1.1rem;
+    background: var(--paper-raised);
+  }
+  .mode-card .tag {
+    font-family: ui-monospace, monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-hub);
+    margin-bottom: 0.4rem;
+    display: block;
+  }
+  .mode-card p { font-size: 0.9rem; margin: 0; max-width: none; }
+
+  /* outlet cards (NYT/WaPo/Economist) */
+  .outlets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .outlet {
+    border: 1px solid var(--rule);
+    background: var(--paper-raised);
+    padding: 1.1rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .outlet .name {
+    font-family: "sys-serif", Palatino, Georgia, serif;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .outlet .stance {
+    font-family: ui-monospace, monospace;
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-hub);
+  }
+  .outlet ul { margin: 0; padding-left: 1.05rem; }
+  .outlet li { font-size: 0.84rem; line-height: 1.55; margin-bottom: 0.4rem; }
+  .outlet li:last-child { margin-bottom: 0; }
+  .outlet .flag {
+    margin-top: 0.2rem;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    padding: 0.5rem 0.6rem;
+    background: color-mix(in srgb, var(--accent-open) 12%, transparent);
+    border-left: 2px solid var(--accent-open);
+    color: var(--ink);
+  }
+
+  /* overview table */
+  .scan-wrap { overflow-x: auto; margin: 1.5rem 0; }
+  table.scan {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.85rem;
+    min-width: 640px;
+  }
+  table.scan th {
+    text-align: left;
+    font-family: ui-monospace, monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    font-weight: 600;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--ink);
+  }
+  table.scan td {
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  table.scan td:first-child { font-weight: 600; white-space: nowrap; }
+  table.scan tr:hover td { background: var(--paper-raised); }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: ui-monospace, monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+    padding: 0.18rem 0.5rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .chip .d { width: 6px; height: 6px; border-radius: 50%; flex: none; }
+  .chip.open { background: color-mix(in srgb, var(--accent-open) 14%, transparent); color: var(--accent-open); }
+  .chip.closed { background: color-mix(in srgb, var(--accent-closed) 14%, transparent); color: var(--accent-closed); }
+  .chip.semi { background: color-mix(in srgb, var(--accent-semi) 16%, transparent); color: var(--accent-semi); }
+  .chip.lag { background: color-mix(in srgb, var(--accent-lag) 16%, transparent); color: var(--accent-lag); }
+  .chip.open .d { background: var(--accent-open); }
+  .chip.closed .d { background: var(--accent-closed); }
+  .chip.semi .d { background: var(--accent-semi); }
+  .chip.lag .d { background: var(--accent-lag); }
+
+  /* ---- user journey swimlane ---- */
+  .journey-wrap { overflow-x: auto; margin: 1.75rem 0 0.75rem; }
+  .journey {
+    display: grid;
+    grid-template-columns: 128px repeat(8, minmax(96px, 1fr));
+    min-width: 980px;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+  }
+  .journey .hcell {
+    padding: 0.6rem 0.5rem 0.7rem;
+    border-bottom: 1px solid var(--ink);
+    border-left: 1px solid var(--rule);
+  }
+  .journey .hcell:first-child { border-left: none; }
+  .journey .hcell .num { font-family: ui-monospace, monospace; font-size: 0.66rem; color: var(--muted); display: block; }
+  .journey .hcell .lbl { font-size: 0.76rem; font-weight: 600; line-height: 1.25; display: block; margin-top: 0.1rem; }
+
+  .journey .lane-label {
+    padding: 0.9rem 0.6rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    border-left: none;
+  }
+  .journey .lcell {
+    padding: 0.85rem 0.55rem;
+    border-left: 1px solid var(--rule);
+    border-top: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    justify-content: center;
+    position: relative;
+  }
+  .journey .row-trad .lcell { border-top: 1px solid var(--ink); }
+
+  .bar-track {
+    height: 8px;
+    background: color-mix(in srgb, var(--muted) 22%, transparent);
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+  }
+  .bar-fill { height: 100%; border-radius: 999px; }
+  .lcell .note { font-size: 0.68rem; color: var(--muted); line-height: 1.35; }
+  .gate-mark {
+    font-size: 0.62rem;
+    font-family: ui-monospace, monospace;
+    color: var(--accent-open);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    order: -1;
+    margin-bottom: 0.15rem;
+  }
+  .gate-mark::before { content: "◆"; font-size: 0.55rem; }
+
+  .journey-caption {
+    font-size: 0.74rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-top: 0.5rem;
+  }
+  .journey-legend {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 0.75rem;
+  }
+  .journey-legend .item { display: flex; align-items: center; gap: 0.4rem; }
+  .journey-legend .sw { width: 16px; height: 8px; border-radius: 999px; }
+
+  /* phase cards */
+  .phase {
+    border-left: 3px solid var(--rule);
+    padding: 0.25rem 0 0.25rem 1.4rem;
+    margin-bottom: 2.4rem;
+    scroll-margin-top: 1.5rem;
+  }
+  .phase.open { border-left-color: var(--accent-open); }
+  .phase.closed { border-left-color: var(--accent-closed); }
+  .phase.semi { border-left-color: var(--accent-semi); }
+  .phase.lag { border-left-color: var(--accent-lag); }
+
+  .phase-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .phase-head .num {
+    font-family: ui-monospace, monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .phase-head h3 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  dl.facets {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    row-gap: 0.6rem;
+    column-gap: 1rem;
+    margin: 0.9rem 0 0;
+  }
+  dl.facets dt {
+    font-family: ui-monospace, monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    padding-top: 0.2rem;
+  }
+  dl.facets dd {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    max-width: 58ch;
+  }
+  dl.facets dd.boundary { color: var(--ink); }
+  dl.facets dd.boundary::before {
+    content: "▲ ";
+    color: var(--accent-open);
+  }
+
+  .insight {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 2rem 2.2rem;
+    border-radius: 3px;
+    margin-top: 1rem;
+  }
+  .insight .kicker { color: color-mix(in srgb, var(--paper) 65%, var(--accent-hub) 60%); opacity: 0.85; }
+  .insight p { color: var(--paper); max-width: none; font-size: 1.02rem; }
+  .insight p:last-child { margin-bottom: 0; }
+  .insight strong { color: color-mix(in srgb, var(--paper) 40%, var(--accent-semi) 90%); }
+  .insight .cite a { color: color-mix(in srgb, var(--paper) 55%, var(--accent-hub) 90%); border-bottom-color: currentColor; }
+
+  footer.sources {
+    border-top: 1px solid var(--rule);
+    padding-top: 1.5rem;
+    margin-top: 3rem;
+  }
+  footer.sources h2 { font-size: 1.05rem; }
+  footer.sources ol {
+    padding-left: 1.1rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+  footer.sources li { scroll-margin-top: 1.5rem; }
+  footer.sources a { color: var(--accent-hub); }
+  footer.sources .note {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 1rem;
+    font-style: italic;
+  }
+
+  @media (max-width: 860px) {
+    .page { grid-template-columns: 1fr; }
+    nav.rail { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--rule); padding: 1.5rem; }
+    main { padding: 2rem 1.4rem 4rem; max-width: none; }
+    .modes { grid-template-columns: 1fr; }
+    .outlets { grid-template-columns: 1fr; }
+    dl.facets { grid-template-columns: 1fr; row-gap: 0.2rem; }
+    dl.facets dt { padding-top: 0.6rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { scroll-behavior: auto !important; }
+  }
+
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <nav class="rail">
+    <p class="rail-title">Copy Desk</p>
+    <p class="rail-sub">AI Editorial Hub 研究</p>
+    <ol>
+      <li><a href="#hub"><span class="n mono">00</span> 案例：天下 AI Hub</a></li>
+      <li><a href="#global"><span class="n mono">·</span> 國際媒體對照</a></li>
+      <li><a href="#framework"><span class="n mono">·</span> 核心框架</a></li>
+      <li><a href="#value"><span class="n mono">·</span> 可驗證 ≠ 有價值</a></li>
+      <li><a href="#journey"><span class="n mono">·</span> User Journey</a></li>
+      <li><a href="#p1"><span class="n mono">01</span><span class="dot" style="background:var(--accent-open)"></span>選題發想</a></li>
+      <li><a href="#p2"><span class="n mono">02</span><span class="dot" style="background:var(--accent-semi)"></span>研究採訪</a></li>
+      <li><a href="#p3"><span class="n mono">03</span><span class="dot" style="background:var(--accent-open)"></span>角度／結構</a></li>
+      <li><a href="#p4"><span class="n mono">04</span><span class="dot" style="background:var(--accent-open)"></span>寫作初稿</a></li>
+      <li><a href="#p5"><span class="n mono">05</span><span class="dot" style="background:var(--accent-semi)"></span>編輯校對</a></li>
+      <li><a href="#p6"><span class="n mono">06</span><span class="dot" style="background:var(--accent-closed)"></span>事實查核</a></li>
+      <li><a href="#p7"><span class="n mono">07</span><span class="dot" style="background:var(--accent-semi)"></span>標題／包裝</a></li>
+      <li><a href="#p8"><span class="n mono">08</span><span class="dot" style="background:var(--accent-lag)"></span>發布／迴響</a></li>
+      <li><a href="#insight"><span class="n mono">·</span> 結論</a></li>
+      <li><a href="#sources"><span class="n mono">·</span> 來源</a></li>
+    </ol>
+    <div class="legend">
+      <div class="row"><span class="dot" style="background:var(--accent-closed)"></span>封閉問題 — 客觀對錯，可自動驗證</div>
+      <div class="row"><span class="dot" style="background:var(--accent-semi)"></span>半封閉 — 部分可量化</div>
+      <div class="row"><span class="dot" style="background:var(--accent-open)"></span>開放問題 — 無 ground truth，專業判斷所在</div>
+      <div class="row"><span class="dot" style="background:var(--accent-lag)"></span>滯後訊號 — 回流校準用</div>
+      <div class="row" style="margin-top:0.3rem;font-style:italic;">※ 開放 ≠ 不重要，見「可驗證 ≠ 有價值」</div>
+    </div>
+  </nav>
+
+  <main>
+
+    <header class="masthead">
+      <p class="kicker">Qoome · AI Editor's Hub Design</p>
+      <h1 class="title">AI 能接管編輯部的哪一段？</h1>
+      <p class="dek">從天下雜誌 AI Hub 案例出發，逐一拆解傳統編輯工作流 8 個階段——AI 介入深度看的是可不可以被驗證，不是價值高低。最不可驗證的地方，往往正是專業判斷跟觀點的價值所在。</p>
+      <div class="meta">
+        <span>2026-07-08</span>
+        <span>來源 14 筆（1 落地案例 + 4 學術論文 + 3 國際媒體實務 + 2 業界盤點 + 3 工具/方法 + 1 新聞理論/醫療共識）</span>
+      </div>
+    </header>
+
+    <section id="hub">
+      <h2>案例：天下雜誌 AI Hub</h2>
+      <p>天下創刊 45 年，把記者手冊、編輯規範、工作流程轉化為 13–15 支 Agent<span class="cite"><a href="#src1">1</a><a href="#src2">2</a></span>，跟 Taiwan AI Labs 合作、聯邦學習架構（FedGPT）、地端部署，串接 40 年、4 萬篇、2 億字報導庫<span class="cite"><a href="#src1">1</a></span>。核心主張很明確：<strong>不是用 AI 大量產文，是把隱性心法顯性化</strong>。</p>
+
+      <div class="stat-grid">
+        <div class="stat"><div class="v mono">13–15</div><div class="l">規劃 Agent 數</div></div>
+        <div class="stat"><div class="v mono">45 年</div><div class="l">編輯心法累積</div></div>
+        <div class="stat"><div class="v mono">2 億+</div><div class="l">字知識庫</div></div>
+        <div class="stat"><div class="v mono">2 種</div><div class="l">人機協作模式</div></div>
+      </div>
+
+      <div class="modes">
+        <div class="mode-card">
+          <span class="tag">嵌入編輯臺</span>
+          <p>記者在同一介面呼叫 AI 補脈絡、給建議、查內容——AI 是流程裡的一步，不是額外工具。<span class="cite"><a href="#src1">1</a></span></p>
+        </div>
+        <div class="mode-card">
+          <span class="tag">AI Portal</span>
+          <p>流程之外，依任務挑 Agent 對話完成資料整理、選題發想、內容檢查——獨立、隨選。<span class="cite"><a href="#src1">1</a></span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="global">
+      <h2>國際媒體對照：NYT／Washington Post／The Economist</h2>
+      <p>三家不約而同劃在同一條線——AI 做研究/工作流/格式優化，人類守選題跟內容產出的最終責任。跟天下案例、跟學術文獻的結論一致，不是巧合。</p>
+
+      <div class="outlets">
+        <div class="outlet">
+          <span class="name">The New York Times</span>
+          <span class="stance">最嚴格邊界</span>
+          <ul>
+            <li>內部工具「Echo」摘要文章/簡報<span class="cite"><a href="#src11">11</a></span></li>
+            <li>准用：編修建議、摘要、SEO 標題、面試問題建議<span class="cite"><a href="#src11">11</a></span></li>
+            <li>明文禁止 AI 寫稿或大幅改寫文章<span class="cite"><a href="#src11">11</a></span></li>
+            <li>Freelancer 一律要求人類原創<span class="cite"><a href="#src11">11</a></span></li>
+          </ul>
+        </div>
+        <div class="outlet">
+          <span class="name">The Washington Post</span>
+          <span class="stance">唯一的反例＋警訊</span>
+          <ul>
+            <li>「Ember」AI 寫作教練，助非專業讀者投稿<span class="cite"><a href="#src12">12</a></span></li>
+            <li>「Ask The Post AI」讀者問答 bot，會犯基本錯誤<span class="cite"><a href="#src12">12</a></span></li>
+          </ul>
+          <div class="flag">內部測試已知 AI podcast 品質不佳，仍上線，記者自己都說內容有錯<span class="cite"><a href="#src12">12</a></span>——治理失敗，不是技術失敗</div>
+        </div>
+        <div class="outlet">
+          <span class="name">The Economist</span>
+          <span class="stance">組織設計解方</span>
+          <ul>
+            <li>6–8 個 pod，編輯直接嵌入確保調性<span class="cite"><a href="#src13">13</a></span></li>
+            <li>「Vibe coding」文化：科學版編輯自建查核工具<span class="cite"><a href="#src13">13</a></span></li>
+            <li>300 頁 style guide 轉自動檢查工具的實驗<strong>已暫停</strong><span class="cite"><a href="#src13">13</a></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="framework">
+      <h2>核心框架</h2>
+      <p>交叉比對天下案例、四篇學術論文、三家國際媒體實務、業界落地案例後，浮現同一條規律：</p>
+      <div class="thesis">
+        <p>AI 介入深度不是跟著「AI 做不做得到」走，是跟著<strong>這件事可不可以被驗證</strong>走<span class="cite"><a href="#src1">1</a><a href="#src4">4</a><a href="#src5">5</a><a href="#src9">9</a><a href="#src11">11</a><a href="#src13">13</a></span>。事實查核最深，因為對錯客觀；選題跟切入角度最淺，因為沒有 ground truth——沒有一個找到的來源，聲稱解決了「議題制訂／切入角度／系列報導拆分」這件事。</p>
+      </div>
+    </section>
+
+    <section id="value">
+      <h2>可驗證 ≠ 有價值</h2>
+      <p>上面那句話第一版寫的是「跟著有沒有客觀對錯走」——這個措辭有問題：容易讀成「客觀的才重要，開放/主觀的是次等」，暗示 AI 介入淺的地方不重要。<strong>這是錯的，而且錯得剛好相反。</strong></p>
+      <div class="thesis">
+        <p><a href="#src14" style="color:inherit">Jay Rosen 的「view from nowhere」批判</a><span class="cite"><a href="#src14">14</a></span> 指出：新聞界長期把「看起來沒立場」包裝成客觀去換取權威，其實是取巧，不是美德。真正站得住腳的是「view from somewhere」——扎實查證後產生的觀點，講出來<strong>不會削弱權威，反而增加</strong>。觀點/角度本身就是報導的價值所在，查核只是讓那個觀點站得住腳的地基，不是報導本身。</p>
+      </div>
+      <p style="margin-top:1.1rem;">翻回這篇的語言：Phase 1（選題）、Phase 3（角度/框架）不可驗證，<strong>不是因為不重要，正是因為那裡裝的是專業判斷本身</strong>——沒有客觀標準能外包判斷，才叫專業。可驗證性決定 AI 能自主到哪，跟這件事值不值得做是兩條互相獨立的軸線。</p>
+      <p>Qoome 情境下更銳利：美國醫學會（AMA）跟美國內科醫學會（ACP）的共識是「AI 應該支援、不該取代醫師判斷」<span class="cite"><a href="#src14">14</a></span>——clinical judgment 涉及整合脈絡、不確定性、病人偏好，這種整合正是醫師專業的核心價值。跟大眾媒體的差異：新聞業的「角度」常是敘事/情緒選擇，Qoome 寫手是醫生，讀者預期看到的是「這個醫生怎麼解讀這個案例」——比新聞業角度更接近臨床決策，判斷錯了有實際後果。AI 更不該碰決策本身，但可以把候選假說攤開、佐證資料鋪好，決策權留給專業者——這才是「AI scaling human」，不是「AI replace human」。</p>
+    </section>
+
+    <section id="journey">
+      <h2>User Journey：傳統 vs AI 協同</h2>
+      <p>同一條 8 階段工作流，兩種走法疊在一起看。上排是傳統——每一階段都是人類全程投入；下排是 AI 協同——色塊長度是<em>質化</em>估計的 AI 分擔比重（依上方「AI 介入深度」換算，非實測百分比），顏色沿用問題性質配色。標記 <span class="mono" style="color:var(--accent-open)">◆</span> 的兩個關卡是人類決策閘——AI 在這裡只提供素材，決定權完全在人。</p>
+
+      <div class="journey-wrap">
+        <div class="journey">
+          <div class="hcell"></div>
+          <div class="hcell"><span class="num mono">01</span><span class="lbl">選題</span></div>
+          <div class="hcell"><span class="num mono">02</span><span class="lbl">研究</span></div>
+          <div class="hcell"><span class="num mono">03</span><span class="lbl">角度</span></div>
+          <div class="hcell"><span class="num mono">04</span><span class="lbl">寫作</span></div>
+          <div class="hcell"><span class="num mono">05</span><span class="lbl">編輯</span></div>
+          <div class="hcell"><span class="num mono">06</span><span class="lbl">查核</span></div>
+          <div class="hcell"><span class="num mono">07</span><span class="lbl">標題</span></div>
+          <div class="hcell"><span class="num mono">08</span><span class="lbl">發布</span></div>
+
+          <div class="lane-label row-trad">傳統工作流</div>
+          <div class="lcell row-trad"><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--ink)"></div></div><span class="note">記者判斷</span></div>
+          <div class="lcell row-trad"><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--ink)"></div></div><span class="note">人力查訪</span></div>
+          <div class="lcell row-trad"><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--ink)"></div></div><span class="note">編輯討論</span></div>
+          <div class="lcell row-trad"><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--ink)"></div></div><span class="note">手寫初稿</span></div>
+          <div class="lcell row-trad"><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--ink)"></div></div><span class="note">人工改稿</span></div>
+          <div class="lcell row-trad"><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--ink)"></div></div><span class="note">逐條核對</span></div>
+          <div class="lcell row-trad"><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--ink)"></div></div><span class="note">編輯下標</span></div>
+          <div class="lcell row-trad"><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--ink)"></div></div><span class="note">人工看數據</span></div>
+
+          <div class="lane-label">AI 協同工作流</div>
+          <div class="lcell">
+            <span class="gate-mark">人類決策閘</span>
+            <div class="bar-track"><div class="bar-fill" style="width:15%;background:var(--accent-open)"></div></div>
+            <span class="note">AI 找候選角度</span>
+          </div>
+          <div class="lcell">
+            <div class="bar-track"><div class="bar-fill" style="width:65%;background:var(--accent-semi)"></div></div>
+            <span class="note">綜合研究＋轉錄</span>
+          </div>
+          <div class="lcell">
+            <span class="gate-mark">人類決策閘</span>
+            <div class="bar-track"><div class="bar-fill" style="width:5%;background:var(--accent-open)"></div></div>
+            <span class="note">幾乎全人工</span>
+          </div>
+          <div class="lcell">
+            <div class="bar-track"><div class="bar-fill" style="width:40%;background:var(--accent-open)"></div></div>
+            <span class="note">生成草稿跳板</span>
+          </div>
+          <div class="lcell">
+            <div class="bar-track"><div class="bar-fill" style="width:45%;background:var(--accent-semi)"></div></div>
+            <span class="note">風格規則對齊</span>
+          </div>
+          <div class="lcell">
+            <div class="bar-track"><div class="bar-fill" style="width:75%;background:var(--accent-closed)"></div></div>
+            <span class="note">自動查核+複核</span>
+          </div>
+          <div class="lcell">
+            <div class="bar-track"><div class="bar-fill" style="width:70%;background:var(--accent-semi)"></div></div>
+            <span class="note">多候選標題</span>
+          </div>
+          <div class="lcell">
+            <div class="bar-track"><div class="bar-fill" style="width:35%;background:var(--accent-lag)"></div></div>
+            <span class="note">監控迴響訊號</span>
+          </div>
+        </div>
+      </div>
+      <div class="journey-legend">
+        <span class="item"><span class="sw" style="background:var(--ink)"></span>人類全程（傳統基準）</span>
+        <span class="item"><span class="sw" style="background:var(--accent-open)"></span>開放問題</span>
+        <span class="item"><span class="sw" style="background:var(--accent-semi)"></span>半封閉</span>
+        <span class="item"><span class="sw" style="background:var(--accent-closed)"></span>封閉</span>
+        <span class="item"><span class="sw" style="background:var(--accent-lag)"></span>滯後訊號</span>
+      </div>
+    </section>
+
+    <section id="scan">
+      <h2>8 階段速覽</h2>
+      <div class="scan-wrap">
+        <table class="scan">
+          <thead>
+            <tr><th>階段</th><th>AI 介入深度</th><th>問題性質</th><th>驗證方法</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>01 選題發想</td><td>淺（找候選）</td><td><span class="chip open"><span class="d"></span>開放</span></td><td>人類 pairwise，無 rubric</td></tr>
+            <tr><td>02 研究採訪</td><td>深（工具成熟）</td><td><span class="chip semi"><span class="d"></span>部分封閉</span></td><td>轉錄／檢索自動核對 + 人判重要性</td></tr>
+            <tr><td>03 角度／結構</td><td>極淺</td><td><span class="chip open"><span class="d"></span>開放</span></td><td>滯後覆盤，無即時驗證</td></tr>
+            <tr><td>04 寫作初稿</td><td>中（創意跳板）</td><td><span class="chip open"><span class="d"></span>開放（voice）</span></td><td>frown→codify + pairwise</td></tr>
+            <tr><td>05 編輯校對</td><td>中（風格對齊）</td><td><span class="chip semi"><span class="d"></span>半封閉</span></td><td>Binary rubric + 定期抽查校準</td></tr>
+            <tr><td>06 事實查核</td><td>深（方法成熟）</td><td><span class="chip closed"><span class="d"></span>封閉</span></td><td>Benchmark + 人工複核</td></tr>
+            <tr><td>07 標題／包裝</td><td>深（業界標配）</td><td><span class="chip semi"><span class="d"></span>半封閉</span></td><td>量化指標 + 人工把關誤導風險</td></tr>
+            <tr><td>08 發布／迴響</td><td>中（監控自動化）</td><td><span class="chip lag"><span class="d"></span>滯後訊號</span></td><td>回流校準前面階段，非獨立驗證</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="phases">
+      <h2>逐階段拆解</h2>
+
+      <div class="phase open" id="p1">
+        <div class="phase-head"><span class="num">01</span><h3>選題發想 Ideation</h3><span class="chip open"><span class="d"></span>開放問題</span></div>
+        <dl class="facets">
+          <dt>傳統做法</dt><dd>編輯會議上憑新聞判斷決定值得追的議題，靠長期累積的品味跟受眾直覺。</dd>
+          <dt>AI 可介入</dt><dd>從新聞稿／資料堆找爭議點、負面假設，當發散引擎丟候選清單。12 位記者實測比前代工具更有幫助<span class="cite"><a href="#src3">3</a></span>。</dd>
+          <dt>邊界</dt><dd class="boundary">AI 只能找角度候選，決定哪個值得追沒有客觀答案——不是不重要，正是編輯判斷力的價值所在<span class="cite"><a href="#src1">1</a><a href="#src3">3</a><a href="#src7">7</a><a href="#src14">14</a></span>，目前全產業／學界的空白。</dd>
+          <dt>驗證</dt><dd>人類 pairwise 比較候選（這個 vs 那個哪個更值得追），不要指望寫出「好選題」rubric。</dd>
+        </dl>
+      </div>
+
+      <div class="phase semi" id="p2">
+        <div class="phase-head"><span class="num">02</span><h3>研究與採訪 Research & Reporting</h3><span class="chip semi"><span class="d"></span>部分封閉</span></div>
+        <dl class="facets">
+          <dt>傳統做法</dt><dd>記者查資料、約訪、做背景研究，人力密集。</dd>
+          <dt>AI 可介入</dt><dd>Perplexity／Elicit／NotebookLM 綜合背景研究、Otter 即時轉逐字稿、Hedy AI 建議追問、Pinpoint 挖文件線索<span class="cite"><a href="#src8">8</a></span>。The Economist 科學版編輯自己「vibe coding」寫爬期刊/評可信度的工具<span class="cite"><a href="#src13">13</a></span>——AI 介入研究最自然的形式是讓懂領域的人自己動手做。</dd>
+          <dt>邊界</dt><dd class="boundary">AI 找得到更多資訊，不判斷哪則資訊重要、可信、該追——新聞價值判斷仍是人的事。</dd>
+          <dt>驗證</dt><dd>轉錄準不準、資料有沒有漏可自動核對；「這條線索重不重要」回到人類判斷。</dd>
+        </dl>
+      </div>
+
+      <div class="phase open" id="p3">
+        <div class="phase-head"><span class="num">03</span><h3>角度決定與結構規劃 Angle & Structure</h3><span class="chip open"><span class="d"></span>開放問題</span></div>
+        <dl class="facets">
+          <dt>傳統做法</dt><dd>編輯跟記者討論這篇怎麼寫、系列報導拆分幾篇。</dd>
+          <dt>AI 可介入</dt><dd>極有限——找不到任何案例或論文處理「大議題怎麼拆系列」這件事。</dd>
+          <dt>邊界</dt><dd class="boundary">整條工作流裡 AI 介入最淺，但也是<strong>價值最高</strong>的一段<span class="cite"><a href="#src14">14</a></span>——在 Qoome 情境對應診斷假說框架、風險優先順序，比新聞角度更接近臨床決策。</dd>
+          <dt>驗證</dt><dd>無法自動驗證，只能靠資深編輯事後覆盤（讀者反應、系列完讀率）——滯後指標，不是即時 rubric。</dd>
+        </dl>
+      </div>
+
+      <div class="phase open" id="p4">
+        <div class="phase-head"><span class="num">04</span><h3>寫作初稿 Drafting</h3><span class="chip open"><span class="d"></span>開放（voice）</span></div>
+        <dl class="facets">
+          <dt>傳統做法</dt><dd>記者／寫手根據角度跟資料寫出第一版。</dd>
+          <dt>AI 可介入</dt><dd>14 週學生新聞室案例：20/26 用 AI 生成草稿再改，能有效當「創意跳板」<span class="cite"><a href="#src6">6</a></span>。</dd>
+          <dt>邊界</dt><dd class="boundary">73%／79% 的重大／輕微錯誤是 AI 引入、人類當下沒發現<span class="cite"><a href="#src6">6</a></span>。NYT 直接畫死界線：明文禁止 AI 寫稿或大幅改寫<span class="cite"><a href="#src11">11</a></span>；WaPo Ember 是唯一例外，但那是幫非專業讀者跨過投稿門檻，不是放大專業記者判斷<span class="cite"><a href="#src12">12</a></span>。</dd>
+          <dt>驗證</dt><dd>寫 voice rubric（具體特徵非抽象描述）+ pairwise 比較改寫前後，用 frown→codify 循環把隱性判斷變規則。</dd>
+        </dl>
+      </div>
+
+      <div class="phase semi" id="p5">
+        <div class="phase-head"><span class="num">05</span><h3>自我編輯與同儕編輯 Self / Peer Edit</h3><span class="chip semi"><span class="d"></span>半封閉</span></div>
+        <dl class="facets">
+          <dt>傳統做法</dt><dd>作者自己順一輪，再交給編輯做結構跟風格編修。</dd>
+          <dt>AI 可介入</dt><dd>Editorial Alignment 示範怎麼把隱性語氣標準萃取成 12 條規則，讓 AI 照規則改稿<span class="cite"><a href="#src4">4</a></span>。</dd>
+          <dt>邊界</dt><dd class="boundary">規則萃取出來後誰有權修改是治理問題——論文承認編輯只拿到「影響力」沒拿到「權力」<span class="cite"><a href="#src4">4</a></span>。The Economist 用 pods（編輯嵌進 AI 團隊）回應這個問題<span class="cite"><a href="#src13">13</a></span>，但自己把 300 頁 style guide 轉自動檢查工具的實驗已暫停<span class="cite"><a href="#src13">13</a></span>——規則寫得出來不代表能可靠自動執行。</dd>
+          <dt>驗證</dt><dd>少數能寫 binary pass/fail rubric 的環節。每 sprint 抽查對齊率，跌破 80% 觸發重新校準。</dd>
+        </dl>
+      </div>
+
+      <div class="phase closed" id="p6">
+        <div class="phase-head"><span class="num">06</span><h3>事實查核與安全審查 Fact-check & Safety</h3><span class="chip closed"><span class="d"></span>封閉問題</span></div>
+        <dl class="facets">
+          <dt>傳統做法</dt><dd>查核記者／編輯逐條核對數字、引語、法律風險。</dd>
+          <dt>AI 可介入</dt><dd>方法論最成熟——MiniCheck（GPT-4 級準確度、成本降 400 倍）<span class="cite"><a href="#src9">9</a></span>、FIRE 迭代驗證<span class="cite"><a href="#src10">10</a></span>、NewsBench 6 項安全維度<span class="cite"><a href="#src5">5</a></span>、天下 Guardian 機制<span class="cite"><a href="#src1">1</a></span>。</dd>
+          <dt>邊界</dt><dd class="boundary">方法假設檢索到的證據可靠，但現實證據可能互相矛盾、過時、來自偏頗來源<span class="cite"><a href="#src9">9</a></span>——來源可信度仍需人判。</dd>
+          <dt>驗證</dt><dd>查核結果對照原始來源，對錯客觀可判——整條流程裡少數能做到「高信任自動化」的階段。</dd>
+        </dl>
+      </div>
+
+      <div class="phase semi" id="p7">
+        <div class="phase-head"><span class="num">07</span><h3>標題／包裝／SEO Headline & Packaging</h3><span class="chip semi"><span class="d"></span>半封閉</span></div>
+        <dl class="facets">
+          <dt>傳統做法</dt><dd>編輯下標題、想 SEO 關鍵字、選配圖。</dd>
+          <dt>AI 可介入</dt><dd>業界標準配備——Hearst「Producer-P」（Slack + GPT-4 做標題／SEO／通知摘要）<span class="cite"><a href="#src7">7</a></span>、天下標題建議 Agent<span class="cite"><a href="#src1">1</a></span>、NYT 也准用<span class="cite"><a href="#src11">11</a></span>。</dd>
+          <dt>邊界</dt><dd class="boundary">「準確」跟「吸引點擊」常有張力，AI 傾向優化 CTR，人類要把關不能為點擊犧牲準確性。</dd>
+          <dt>驗證</dt><dd>CTR／SEO 排名是可量化滯後指標；AI 出多候選、人類 pairwise 選定，不讓 AI 自動發布。</dd>
+        </dl>
+      </div>
+
+      <div class="phase lag" id="p8">
+        <div class="phase-head"><span class="num">08</span><h3>發布與迴響追蹤 Publish & Feedback Loop</h3><span class="chip lag"><span class="d"></span>滯後訊號</span></div>
+        <dl class="facets">
+          <dt>傳統做法</dt><dd>發布後看流量、留言、更正需求，作為下次選題／寫法的輸入。</dd>
+          <dt>AI 可介入</dt><dd>2026 趨勢——AI agent 監控發布後數據、自動觸發更新<span class="cite"><a href="#src7">7</a></span>。</dd>
+          <dt>邊界</dt><dd class="boundary">讀者反應是滯後訊號，不能即時判斷單篇品質，更不能拿來訓練「討好演算法」的寫法。</dd>
+          <dt>驗證</dt><dd>回流到 Phase 1（選題）跟 Phase 4（寫作 rubric）做校準，不是獨立驗證環節——silent drift 定期重新校準。</dd>
+        </dl>
+      </div>
+
+    </section>
+
+    <section id="insight">
+      <div class="insight">
+        <p class="kicker mono">結論</p>
+        <p>查核最深，因為對錯客觀；選題跟角度最淺，因為沒有 ground truth，硬要驗證只會產生虛假的精確感。</p>
+        <p>中間的寫作／編輯是灰色地帶——可以靠 frown→codify 把隱性品味萃取成 rubric，但這永遠是<strong>「近似」不是「客觀正確」</strong>，需要人類持續校準，不能寫完 rubric 就一勞永逸。</p>
+        <p>有驗證方法論不等於組織會遵守它——Washington Post 的 AI podcast 內部測試已知失敗仍上線<span class="cite"><a href="#src12">12</a></span>，這是治理失敗，不是技術失敗：每個 phase 的驗證方法只是必要條件，還需要「測試沒過就不准上線」的組織紀律去執行。</p>
+        <p><strong>可驗證性不等於價值高低</strong>——選題跟角度 AI 介入最淺，正是因為那裡裝的是專業判斷本身，沒有客觀標準能外包<span class="cite"><a href="#src14">14</a></span>。AI Editor's Hub 的目標是讓 AI 接管周邊，把時間精力還給那個不可替代的判斷環節——scaling human，不是 replace human。</p>
+      </div>
+    </section>
+
+    <footer class="sources" id="sources">
+      <h2>來源</h2>
+      <ol>
+        <li id="src1">天下雜誌官方 — <a href="https://www.cw.com.tw/article/5140575" target="_blank" rel="noopener">cw.com.tw/article/5140575</a></li>
+        <li id="src2">關鍵評論網轉述 — <a href="https://www.thenewslens.com/article/261311" target="_blank" rel="noopener">thenewslens.com/article/261311</a>（iThome <a href="https://www.ithome.com.tw/news/177050" target="_blank" rel="noopener">news/177050</a> 原文 403，交叉來源補齊）</li>
+        <li id="src3">AngleKindling — Petridis &amp; Diakopoulos, CHI 2023 — <a href="https://dl.acm.org/doi/10.1145/3544548.3580907" target="_blank" rel="noopener">dl.acm.org/doi/10.1145/3544548.3580907</a></li>
+        <li id="src4">Editorial Alignment — <a href="https://arxiv.org/html/2606.20258v1" target="_blank" rel="noopener">arxiv.org/html/2606.20258v1</a></li>
+        <li id="src5">NewsBench — ACL 2024 — <a href="https://arxiv.org/abs/2403.00862" target="_blank" rel="noopener">arxiv.org/abs/2403.00862</a></li>
+        <li id="src6">The Role of Human Creativity in the Presence of AI Creativity Tools — <a href="https://arxiv.org/html/2502.05347v1" target="_blank" rel="noopener">arxiv.org/html/2502.05347v1</a></li>
+        <li id="src7">2026 業界彙整 — Hearst／Spiegel／Reuters Institute 專家預測 — <a href="https://reutersinstitute.politics.ox.ac.uk/news/how-will-ai-reshape-news-2026-forecasts-17-experts-around-world" target="_blank" rel="noopener">reutersinstitute.politics.ox.ac.uk</a></li>
+        <li id="src8">2026 研究／採訪工具盤點 — Perplexity/Elicit/NotebookLM/Otter/Hedy AI — <a href="https://visualping.io/blog/ai-tools-for-journalists" target="_blank" rel="noopener">visualping.io/blog/ai-tools-for-journalists</a></li>
+        <li id="src9">MiniCheck — Tang et al., EMNLP 2024 — <a href="https://arxiv.org/abs/2404.10774" target="_blank" rel="noopener">arxiv.org/abs/2404.10774</a></li>
+        <li id="src10">FIRE — Iterative Retrieval and Verification — <a href="https://arxiv.org/pdf/2411.00784" target="_blank" rel="noopener">arxiv.org/pdf/2411.00784</a></li>
+        <li id="src11">The New York Times — <a href="https://tomorrowspublisher.today/new-formats/the-new-york-times-embraces-ai-in-its-newsroom/" target="_blank" rel="noopener">tomorrowspublisher.today</a>、自建工具案例 <a href="https://www.niemanlab.org/2026/02/how-the-new-york-times-uses-a-custom-ai-tool-to-track-the-manosphere/" target="_blank" rel="noopener">niemanlab.org</a></li>
+        <li id="src12">The Washington Post — Ember/2026 概況 <a href="https://www.thewrap.com/media-platforms/journalism/ai-in-newsrooms-2026/" target="_blank" rel="noopener">thewrap.com</a>、AI podcast 翻車 <a href="https://www.semafor.com/article/12/14/2025/iterate-through-why-the-washington-post-launched-an-error-ridden-ai-product" target="_blank" rel="noopener">semafor.com</a></li>
+        <li id="src13">The Economist — Ludwig Siegele 訪談 — <a href="https://www.newsroomrobots.com/p/inside-the-economists-ai-playbook" target="_blank" rel="noopener">newsroomrobots.com</a></li>
+        <li id="src14">Jay Rosen「view from somewhere」— <a href="https://pressthink.org/2021/11/the-heres-where-were-coming-from-statement-in-journalism/" target="_blank" rel="noopener">pressthink.org</a>；objectivity 辯論 <a href="https://www.cjr.org/analysis/is-objectivity-in-journalism-still-worth-pursuing.php" target="_blank" rel="noopener">cjr.org</a>；AMA/ACP 醫師判斷共識 <a href="https://www.ama-assn.org/press-center/ama-press-releases/ama-policies-ensure-ai-supports-not-replaces-physician-judgment" target="_blank" rel="noopener">ama-assn.org</a></li>
+      </ol>
+      <p class="note">完整筆記存在 KB：<span class="mono">10_KB/ai-llm/wiki/techniques/ai-editorial-hub-design.md</span> + <span class="mono">ai-editorial-workflow-phases.md</span>；驗證方法論參照 <span class="mono">evaluation-driven-creative-work.md</span>。</p>
+    </footer>
+
+  </main>
+</div>
+</body>
+</html>
