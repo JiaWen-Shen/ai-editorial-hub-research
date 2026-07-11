@@ -610,6 +610,103 @@
     margin-top: 12px;
   }
 
+  /* ===== User story group dividers ===== */
+  .story-group-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 28px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .story-group-head .story-group-tag {
+    font-family: 'Wire Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sub);
+    background: var(--surface-2);
+    padding: 2px 7px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .story-group-head h3 {
+    font-family: 'Fraunces Display', "Noto Serif TC", serif;
+    font-weight: 900;
+    font-size: 17px;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  /* ===== User story cards ===== */
+  .story-card {
+    border-left: 4px solid var(--accent-people);
+    background: var(--surface);
+    padding: 14px 20px 16px;
+    margin: 0 0 22px;
+  }
+  .story-card .story-mark {
+    font-family: 'Wire Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent-people);
+    display: block;
+    margin-bottom: 8px;
+  }
+  .story-card p {
+    margin: 0 0 8px;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+  .story-card .story-map {
+    font-size: 12px;
+    color: var(--sub);
+    line-height: 1.6;
+  }
+  .story-card .story-map .tag {
+    display: inline-block;
+    font-family: 'Wire Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.04em;
+    padding: 1px 5px;
+    border-radius: 2px;
+    margin-right: 6px;
+    font-weight: 500;
+    background: var(--accent-people-soft);
+    color: var(--accent-people);
+  }
+
+  /* ===== AI／人 ratio row ===== */
+  .row-label.r-ratio .rl-cn { color: var(--accent-people); }
+  .legend-swatch.ratio {
+    background: linear-gradient(90deg, var(--accent-platform) 60%, var(--accent-people-soft) 60%);
+  }
+  .ratio-bar {
+    height: 7px;
+    border-radius: 4px;
+    background: var(--accent-people-soft);
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+  .ratio-fill {
+    height: 100%;
+    background: var(--accent-platform);
+    border-radius: 4px 0 0 4px;
+  }
+  .ratio-caption {
+    font-family: 'Wire Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .ratio-note {
+    font-size: 11.5px;
+    color: var(--sub);
+    line-height: 1.5;
+  }
+
   /* ===== Footer ===== */
   footer {
     margin-top: 60px;
@@ -660,10 +757,62 @@
     <div class="context-block">
       <p class="lead">「一個人的連鎖」是 Iven 跟軍師 2026-06-30～07-01 拍板的商模 → 系統 roadmap，把養護師（HTP）生意成熟度分三個 3 個月階段。<b style="color:var(--ink)">Phase 2「讓客人留下來、生意變穩」</b>明確把編輯台相關能力（Content Factory / Image Generator / Social Media Publisher / 中央議題派送）劃進範圍——下面這份盤點要接的就是這一段。<span class="src mono">qoome-workspace/Research/roadmap-decisions.md §3 · 一個人的連鎖_商模到系統_提案母素材_v0.1.md §B2</span></p>
 
+      <div class="story-group-head">
+        <span class="story-group-tag">User Group A</span>
+        <h3>集團編輯台管理者（平台方）</h3>
+      </div>
+
       <div class="wire-quote">
         <span class="wire-tag">B2.1 銷售場景一 · 逐字引用</span>
         <p>集團這個月想推「冬季頭皮乾癢，七成來自皮脂膜失衡」。集團後台<b>只制訂一次議題</b>，自動推送到旗下所有養護師的 AI 助理。每位養護師的 AI 依各自風格，把同一議題改寫成不同的貼文（阿君從客戶故事切入、另一位走科普、再一位用對話體），掛同一 hashtag、在排定時間窗陸續發出。社群上「五十個我認識的養護師不約而同在講這件事」——信任翻倍，演算法判定自然熱門。</p>
         <span class="wire-src">— 一個人的連鎖_商模到系統_提案母素材_v0.1.md 場景一「集團出議題，五十位養護師長出五十種人格」</span>
+      </div>
+
+      <div class="story-card">
+        <span class="story-mark">User Story · 場景一</span>
+        <p><b>身為</b>集團編輯台管理者，<b>我想要</b>只制訂一次議題就自動推送到旗下所有養護師的 AI 助理、各自改寫成不同風格的貼文，<b>這樣我才能</b>用同一個議題製造「五十個我認識的人不約而同在講這件事」的信任感與演算法熱度，不用逐一去說服每位養護師配合。</p>
+        <div class="story-map"><span class="tag">對應格子</span>方法論框架「中央議題 × 消費型」——已有解法，就是下面五段鏈路正在跑的東西</div>
+      </div>
+
+      <div class="story-group-head">
+        <span class="story-group-tag">User Group B</span>
+        <h3>養護師／HTP（執業者，Edge 端）</h3>
+      </div>
+
+      <div class="wire-quote">
+        <span class="wire-tag">B2.1 銷售場景二 · 逐字引用</span>
+        <p>阿君只說「幫我寫一篇冬天頭皮癢的衛教文，我那種深入淺出帶案例的風格」。三十秒後，AI 生出讀起來就像她寫的文，配一張 infographic，科學依據自動引真實文獻。她改一兩處直接發。</p>
+        <span class="wire-src">— 一個人的連鎖_商模到系統_提案母素材_v0.1.md 場景二「阿君一句話，生出帶她風格、附科學文獻的衛教文 + 圖」</span>
+      </div>
+
+      <div class="story-card">
+        <span class="story-mark">User Story · 場景二</span>
+        <p><b>身為</b>養護師（如阿君），<b>我想要</b>只說一句話就生出帶我個人風格、附科學文獻佐證的衛教文＋一張 infographic，<b>這樣我才能</b>在三十秒內拿到可以直接發的內容，不用自己動筆、也不失真我的口吻。</p>
+        <div class="story-map"><span class="tag">對應格子</span>方法論框架「個人議題 × 消費型」——2×2 矩陣裡唯一還沒解法的缺口，詳見下方新增一節</div>
+      </div>
+
+      <div class="wire-quote">
+        <span class="wire-tag">B2.1 銷售場景三 · 逐字引用</span>
+        <p>阿君自己派了一批體驗券給潛客，每張券的後續（領了沒？約了沒？）都有 automation 自動 follow-up，把人往成交推。</p>
+        <span class="wire-src">— 一個人的連鎖_商模到系統_提案母素材_v0.1.md 場景三「每張券出去都有人追」</span>
+      </div>
+
+      <div class="story-card">
+        <span class="story-mark">User Story · 場景三</span>
+        <p><b>身為</b>養護師，<b>我想要</b>自己派出去的每一張體驗券都有人自動追蹤進度（領了沒／約了沒），<b>這樣我才能</b>把陌生潛客持續往成交推進，不用自己一個個記、一個個催。</p>
+        <div class="story-map"><span class="tag">對應模組</span>行銷型 marketing automation（B2.3 模組現況表 🔧）——內容鏈路之外，銜接在 Stage 5 發布之後的追蹤層，不是編輯台本身的一步</div>
+      </div>
+
+      <div class="wire-quote">
+        <span class="wire-tag">B3.1 銷售場景四 · 逐字引用（Phase 3，延伸案例）</span>
+        <p>AV Producer（簡易版）讓養護師把衛教內容做成短影音，放大個人品牌。</p>
+        <span class="wire-src">— 一個人的連鎖_商模到系統_提案母素材_v0.1.md Phase 3 場景四「衛教影音」</span>
+      </div>
+
+      <div class="story-card">
+        <span class="story-mark">User Story · 場景四（Phase 3）</span>
+        <p><b>身為</b>養護師，<b>我想要</b>把已經寫好的衛教內容一鍵轉成短影音，<b>這樣我才能</b>用同一份方法論內容，同時在圖文與影音兩種媒介放大個人品牌聲量。</p>
+        <div class="story-map"><span class="tag">對應模組</span>AV Producer 簡易版（Phase 3 🆕，可先模板化）——代表 Content Factory 產出未來要多一條「影音」輸出分支，不只文字＋圖，本頁盤點範圍暫不含</div>
       </div>
 
       <div class="positioning-chips">
@@ -698,6 +847,7 @@
       <div class="legend-item"><span class="legend-swatch platform"></span>平台 — 哪個 repo / workflow 在跑</div>
       <div class="legend-item"><span class="legend-swatch people"></span>人 — 誰的判斷或聲音在起作用</div>
       <div class="legend-item"><span class="legend-swatch gap"></span>斜紋 — 此格目前是空的</div>
+      <div class="legend-item"><span class="legend-swatch ratio"></span>AI／人 比例 — 估算值，非實測</div>
     </div>
 
     <div class="diagram-scroll">
@@ -816,13 +966,74 @@
           <div>讀者／病患——經 persona 聲音轉譯後的健康內容接收者。</div>
         </div>
 
+        <!-- Row: AI／人 比例 -->
+        <div class="row-label r-ratio"><div class="rl-inner"><div class="rl-cn">AI／人</div><div class="rl-en">Ratio</div></div></div>
+        <div class="cell r-ratio">
+          <div class="ratio-bar"><div class="ratio-fill" style="width:100%"></div></div>
+          <div class="ratio-caption">AI 100 · 人 0</div>
+          <div class="ratio-note">全自動偵測，尚無人力介入</div>
+        </div>
+        <div class="cell r-ratio">
+          <div class="ratio-bar"><div class="ratio-fill" style="width:100%"></div></div>
+          <div class="ratio-caption">AI 100 · 人 0</div>
+          <div class="ratio-note">≈ L4：AI 扮演選題編輯評分，人尚未介入（下一步才輪到人）</div>
+        </div>
+        <div class="cell r-ratio">
+          <div class="ratio-bar"><div class="ratio-fill" style="width:20%"></div></div>
+          <div class="ratio-caption">AI 20 · 人 80</div>
+          <div class="ratio-note">≈ L1：核准動作屬人，但已被 AI 評分預先過濾</div>
+        </div>
+        <div class="cell r-ratio">
+          <div class="ratio-bar"><div class="ratio-fill" style="width:85%"></div></div>
+          <div class="ratio-caption">AI 85 · 人 15</div>
+          <div class="ratio-note">場景一（中央議題）≈ L5 全自動重寫；場景二（個人一句話）≈ L3–L4，人 review 後再發</div>
+        </div>
+        <div class="cell r-ratio">
+          <div class="ratio-bar"><div class="ratio-fill" style="width:80%"></div></div>
+          <div class="ratio-caption">AI 80 · 人 20</div>
+          <div class="ratio-note">排程／多平台發布已自動化，人仍握有發布前 approve 或臨場微調的最後一手</div>
+        </div>
+
       </div>
     </div>
+    <p class="section-note" style="margin-top:10px;">上面「AI／人」列是依架構特性推估的比例，<b style="color:var(--ink)">不是實測 telemetry</b>，對應級別參考 <a href="index.html#edge-spectrum">index.html「介入光譜」L0–L5 表</a>，下一節展開細節。</p>
   </section>
 
   <section>
     <div class="section-head">
       <span class="num">02</span>
+      <h2>生產型／消費型：AI 介入不是單一刻度</h2>
+    </div>
+    <p class="section-note">上面五段鏈路，其實只解掉了一個象限。方法論框架把執業者依<b style="color:var(--ink)">議題主權</b>（題目由誰決定）與<b style="color:var(--ink)">內容產能</b>（會不會自己動筆）拆成 2×2；四格裡，Qoome 現有鏈路只覆蓋了一格，另外三格現況完全不同。<span class="src mono">index.html#edge-audience</span></p>
+
+    <table class="module-table">
+      <thead><tr><th></th><th>輔助生產型（會寫，缺工具）</th><th>消費型（不會寫）</th></tr></thead>
+      <tbody>
+        <tr><td><b>中央議題</b></td><td>中央題目當素材，自己動筆走「介入光譜」；personal-wiki 語料權重高</td><td><span class="mtag done">已有解法</span> 中央方法論 sync down，Edge 用 persona 自動重寫——就是上面五段鏈路在做的事（場景一）</td></tr>
+        <tr><td><b>個人議題</b></td><td>完全自主：自選題、自寫，AI 輔助查證，決策閘保留在自己手上</td><td><span class="mtag new">缺口</span> 有想法卻不會寫——場景二「阿君一句話」要補的正是這格，靠反向議題觸發＋一鍵生圖文</td></tr>
+      </tbody>
+    </table>
+
+    <p class="section-note" style="margin-top:18px;">同一件事換角度看：AI 介入的深度不是「有」或「沒有」，是一根可以滑動的刻度。把五段鏈路的 Stage 4「創意策略＋寫作」拆開，中央議題（場景一）跟個人一句話（場景二）落在滑桿的不同位置：</p>
+
+    <table class="module-table">
+      <thead><tr><th>級別</th><th>誰主導</th><th>AI 做什麼</th><th>對應場景</th></tr></thead>
+      <tbody>
+        <tr><td>L0 純工具</td><td>人</td><td>查證、撈資料，不碰內容本身</td><td>—</td></tr>
+        <tr><td>L1 潤飾</td><td>人</td><td>修辭、結構、SEO，人給草稿</td><td>Stage 3 人工核准，約當這一級</td></tr>
+        <tr><td>L2 共筆擴寫</td><td>人＋AI</td><td>依大綱／口述擴寫成稿，人再改</td><td>—</td></tr>
+        <tr><td>L3 素材轉稿</td><td>AI＋人</td><td>讀既有素材自動生稿，人 review</td><td>場景二「阿君一句話」落在 L3–L4 之間</td></tr>
+        <tr><td>L4 議題觸發＋代筆</td><td>AI</td><td>給熱門議題→人選→AI 撈料代筆→人 approve</td><td>Stage 2 AI 選題評分之後的產出，理論落點</td></tr>
+        <tr><td>L5 全自動重寫</td><td>AI</td><td>中央議題 sync down，Edge 用 persona 自動重寫，人只發布</td><td>場景一「集團出議題」現況正是這一級</td></tr>
+      </tbody>
+    </table>
+
+    <p class="section-note" style="margin-top:14px;">兩個提醒。第一，滑桿掛在<b style="color:var(--ink)">任務</b>上不是掛在人身上——同一位養護師，寫自己熟的題可能停在 L1，蹭一個不熟的熱門議題可能滑到 L5。第二，語料強弱不對等：<b style="color:var(--ink)">輔助生產型自己動筆的語料該加權，消費型只核准 AI 產出的語料該降權</b>，不然堆出來的 Edge persona 只是空殼。<span class="src mono">index.html#edge-spectrum · #edge-corpus</span></p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="num">03</span>
       <h2>規劃編輯台前，先看見的三個缺口</h2>
     </div>
     <p class="section-note">不是「什麼都沒有」，是「編輯判斷已經存在，但活在一支 prompt 裡，沒有名字」。</p>
@@ -851,7 +1062,7 @@
 
   <section>
     <div class="section-head">
-      <span class="num">03</span>
+      <span class="num">04</span>
       <h2>怎麼補強：把兩份研究接起來</h2>
     </div>
     <p class="section-note">缺口不是抽象的「該做什麼」，接上商模研究後，四條都變成「現在動手，成本最低」的具體項目。</p>
