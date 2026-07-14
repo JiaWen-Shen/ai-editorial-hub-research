@@ -678,12 +678,44 @@
     color: var(--accent-people);
   }
 
+  /* ===== Design proposal note (Karen's own addition, distinct from wire-quote / story-card) ===== */
+  .design-note {
+    border-left: 4px solid var(--gap);
+    background: var(--gap-soft);
+    padding: 14px 20px 16px;
+    margin: -8px 0 22px;
+  }
+  .design-note .design-mark {
+    font-family: 'Wire Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--gap);
+    display: block;
+    margin-bottom: 8px;
+  }
+  .design-note p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+  .design-note.is-light {
+    padding: 10px 20px;
+    margin: -8px 0 22px;
+  }
+  .design-note.is-light p {
+    font-size: 12.5px;
+    color: var(--sub);
+  }
+
   /* ===== AI／人 ratio row ===== */
   .row-label.r-ratio .rl-cn { color: var(--accent-people); }
   .legend-swatch.ratio {
     background: linear-gradient(90deg, var(--accent-platform) 60%, var(--accent-people-soft) 60%);
   }
   .ratio-bar {
+    position: relative;
     height: 7px;
     border-radius: 4px;
     background: var(--accent-people-soft);
@@ -694,6 +726,21 @@
     height: 100%;
     background: var(--accent-platform);
     border-radius: 4px 0 0 4px;
+  }
+  /* range variant: two stacked fills — solid to the low bound, soft tint continuing to the high bound */
+  .ratio-fill-max {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    background: var(--accent-platform);
+    opacity: 0.35;
+    border-radius: 4px 0 0 4px;
+  }
+  .ratio-bar.is-range .ratio-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
   }
   .ratio-caption {
     font-family: 'Wire Mono', monospace;
@@ -791,6 +838,11 @@
         <div class="story-map"><span class="tag">對應格子</span>方法論框架「個人議題 × 消費型」——2×2 矩陣裡唯一還沒解法的缺口，詳見下方新增一節</div>
       </div>
 
+      <div class="design-note">
+        <span class="design-mark">設計提案（非逐字引用）· 每次生成的個人化調整層</span>
+        <p>阿君的 persona／口吻是已經調整過的基準，每次生成預設套用（Stage 4 資料來源本來就列 Persona/Soul）。新增：她可以選擇性（optional）在這次生成時多丟一句「這次想強調 xxx」或「這次想用 xxx 案例切入」，AI 依這筆額外輸入微調<b>這一次</b>的產出角度或細節——但<b>不會覆蓋她的風格基準</b>，下次沒特別加想法時仍套用原本基準。這也是右下方 Stage 4「AI／人 比例」從單點改成區間值的原因。</p>
+      </div>
+
       <div class="wire-quote">
         <span class="wire-tag">B2.1 銷售場景三 · 逐字引用</span>
         <p>阿君自己派了一批體驗券給潛客，每張券的後續（領了沒？約了沒？）都有 automation 自動 follow-up，把人往成交推。</p>
@@ -801,6 +853,10 @@
         <span class="story-mark">User Story · 場景三</span>
         <p><b>身為</b>養護師，<b>我想要</b>自己派出去的每一張體驗券都有人自動追蹤進度（領了沒／約了沒），<b>這樣我才能</b>把陌生潛客持續往成交推進，不用自己一個個記、一個個催。</p>
         <div class="story-map"><span class="tag">對應模組</span>行銷型 marketing automation（B2.3 模組現況表 🔧）——內容鏈路之外，銜接在 Stage 5 發布之後的追蹤層，不是編輯台本身的一步</div>
+      </div>
+
+      <div class="design-note is-light">
+        <p>（待規劃）促銷追蹤訊息（領了沒／約了沒 follow-up）的語氣是否也開放 optional 個人化調整，留待下一輪一併規劃，不在本次範圍。</p>
       </div>
 
       <div class="wire-quote">
@@ -984,9 +1040,9 @@
           <div class="ratio-note">≈ L1：核准動作屬人，但已被 AI 評分預先過濾</div>
         </div>
         <div class="cell r-ratio">
-          <div class="ratio-bar"><div class="ratio-fill" style="width:85%"></div></div>
-          <div class="ratio-caption">AI 85 · 人 15</div>
-          <div class="ratio-note">場景一（中央議題）≈ L5 全自動重寫；場景二（個人一句話）≈ L3–L4，人 review 後再發</div>
+          <div class="ratio-bar is-range"><div class="ratio-fill-max" style="width:80%"></div><div class="ratio-fill" style="width:60%"></div></div>
+          <div class="ratio-caption">AI 60–80 · 人 20–40</div>
+          <div class="ratio-note">場景二（個人一句話）區間隨「這次有沒有加 optional 想法輸入」滑動：加了→人的貢獻增加，偏 L3；沒加→維持基準＋一句話生成，偏 L4。場景一（中央議題）仍是固定點 ≈L5，不受此機制影響</div>
         </div>
         <div class="cell r-ratio">
           <div class="ratio-bar"><div class="ratio-fill" style="width:80%"></div></div>
@@ -1022,8 +1078,8 @@
         <tr><td>L0 純工具</td><td>人</td><td>查證、撈資料，不碰內容本身</td><td>—</td></tr>
         <tr><td>L1 潤飾</td><td>人</td><td>修辭、結構、SEO，人給草稿</td><td>Stage 3 人工核准，約當這一級</td></tr>
         <tr><td>L2 共筆擴寫</td><td>人＋AI</td><td>依大綱／口述擴寫成稿，人再改</td><td>—</td></tr>
-        <tr><td>L3 素材轉稿</td><td>AI＋人</td><td>讀既有素材自動生稿，人 review</td><td>場景二「阿君一句話」落在 L3–L4 之間</td></tr>
-        <tr><td>L4 議題觸發＋代筆</td><td>AI</td><td>給熱門議題→人選→AI 撈料代筆→人 approve</td><td>Stage 2 AI 選題評分之後的產出，理論落點</td></tr>
+        <tr><td>L3 素材轉稿</td><td>AI＋人</td><td>讀既有素材自動生稿，人 review</td><td>場景二「阿君一句話」＋optional 個人化想法輸入時落在這裡（見編輯台頁 Stage 4 區間值）</td></tr>
+        <tr><td>L4 議題觸發＋代筆</td><td>AI</td><td>給熱門議題→人選→AI 撈料代筆→人 approve</td><td>Stage 2 AI 選題評分之後的產出，理論落點；場景二未加 optional 想法時也落在這裡</td></tr>
         <tr><td>L5 全自動重寫</td><td>AI</td><td>中央議題 sync down，Edge 用 persona 自動重寫，人只發布</td><td>場景一「集團出議題」現況正是這一級</td></tr>
       </tbody>
     </table>
